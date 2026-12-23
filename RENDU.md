@@ -38,3 +38,20 @@ Le premier essai affiche « code d'accès invalide », car le code saisi était 
 
 <img width="1919" height="991" alt="Etape2 2" src="https://github.com/user-attachments/assets/1b57dd4c-b99f-4608-a07d-96331b4058f9" />
 
+---
+
+## Étape 3 — Lab 5 : le pipeline CI/CD
+
+- **Livraison** : le commit `81cbaac` a ajouté mon prénom au titre et a été déployé automatiquement.
+- **Erreur bloquée** : le commit `14d3de1` porte la limite à 400000 caractères. Le test `test_message_trop_long` échoue et `deploy` est ignoré.
+- **Correction** : le commit `fbb2df8` remet 4000 et le pipeline repasse au vert.
+- **Retour arrière** : l'ancienne version `99c505a` a été redéployée, puis la version `fbb2df8`.
+
+### Historique de l'onglet Actions
+
+<img width="1919" height="941" alt="Etape3 2" src="https://github.com/user-attachments/assets/249fa5b7-9e1a-4f33-99cd-0dcd301a629a" />
+
+### Exécution en échec
+
+<img width="1919" height="943" alt="Etape3 1" src="https://github.com/user-attachments/assets/a4e03f01-3112-4b7e-aab2-35443c1197c9" />
+
