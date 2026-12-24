@@ -21,6 +21,7 @@ aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeStack
 La pile `llm-lab` n'existe plus et il ne reste aucun dépôt d'images.
 
 <img width="1077" height="173" alt="Etape 1" src="https://github.com/user-attachments/assets/11590ddf-58df-41bf-bed8-5d27927465f0" />
+
 ## Étape 2 — Lab 4 : CloudFormation
 
 ### Sortie de `describe-stacks`
