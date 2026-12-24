@@ -55,3 +55,28 @@ Le premier essai affiche « code d'accès invalide », car le code saisi était 
 
 <img width="1919" height="943" alt="Etape3 1" src="https://github.com/user-attachments/assets/a4e03f01-3112-4b7e-aab2-35443c1197c9" />
 
+
+---
+
+## Étape 4 — Lab 6 : le modèle affiné
+
+### Le modèle en service
+
+<img width="1919" height="945" alt="etape4 1" src="https://github.com/user-attachments/assets/6022df2b-d834-4865-9701-157f7cbd4855" />
+
+
+### Mesure du gain (5 questions)
+
+| Modèle | Rappel moyen | Réponses à plus de 80 % | Vitesse | Durée |
+| --- | --- | --- | --- | --- |
+| `llama3.2:3b` | 40,7 % | 0/5 | 2,8 tokens/s | 166 s |
+| `eps-assistant` | 100,0 % | 5/5 | 2,6 tokens/s | 103 s |
+
+Le modèle affiné gagne 59,3 points de rappel, à une vitesse proche. L'échantillon est petit (5 questions) : ce 100 % ne prouve pas que le modèle est toujours juste.
+<img width="1177" height="178" alt="Etap4 2" src="https://github.com/user-attachments/assets/78ba83f4-6833-4b80-943f-b8dc718497fd" />
+
+
+
+
+
+
