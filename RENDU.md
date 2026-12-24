@@ -77,6 +77,36 @@ Le modèle affiné gagne 59,3 points de rappel, à une vitesse proche. L'échant
 <img width="1177" height="178" alt="Etap4 2" src="https://github.com/user-attachments/assets/78ba83f4-6833-4b80-943f-b8dc718497fd" />
 
 
+---
+
+## Étape 5 — Lab 7 : la recherche documentaire (RAG)
+
+Le modèle `bge-m3` calcule les embeddings des passages de `app/connaissances.md`. À chaque question, l'application donne au modèle les 3 passages les plus proches, si leur similarité atteint 0,45.
+
+### Une réponse avec ses sources
+
+<img width="1919" height="942" alt="etape5-1" src="https://github.com/user-attachments/assets/05aafe6a-947f-4647-94a6-4fceba28a830" />
+
+
+### Les quatre rappels (5 questions)
+<img width="1216" height="155" alt="etape5 2" src="https://github.com/user-attachments/assets/a7e60b2e-6953-40a5-b9e6-f8e73cc3ede6" />
+
+<img width="1266" height="77" alt="etape5 2 1" src="https://github.com/user-attachments/assets/0607036f-3d8a-4ca1-9b97-7f8dff5380b1" />
+
+### Mise à jour des connaissances sans réentraînement
+
+Question : « Quand a lieu la session TEF Canada organisée à l'école ? »
+
+- **Avant** :   et  - **Après**
+  
+<img width="1919" height="945" alt="etape5 3" src="https://github.com/user-attachments/assets/0f5cd5e7-e25f-45ac-a8dc-689beb51bf8f" />
+
+### Questions sur le code
+
+- **Mesure de proximité** : la similarité cosinus, calculée par le produit scalaire de vecteurs normalisés.
+- **Ajout des passages** : à la fin du message système, par la fonction `consigne`.
+- **Aucun passage au-dessus du seuil** : rien n'est ajouté, et le modèle répond avec ses connaissances générales.
+
 
 
 
