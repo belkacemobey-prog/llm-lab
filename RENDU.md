@@ -160,6 +160,8 @@ Le commit `6474531` modifie seulement `deploy/modele.env`. Le pipeline télécha
 
 J'ai relancé l'exécution du commit `2cf76e3`. Le modèle v1 était déjà dans Ollama : rien n'a été téléchargé. J'ai ensuite relancé l'exécution la plus récente pour revenir à v2.
 
+<img width="1917" height="916" alt="V1" src="https://github.com/user-attachments/assets/220c27fd-c75e-46be-ba12-419d99b615cc" />
+
 <img width="640" height="190" alt="Evaluation2-4" src="https://github.com/user-attachments/assets/e0fb8889-f0e0-49b4-8849-c408d25650ed" />
 
 ---
@@ -184,8 +186,8 @@ J'ai changé la couleur principale, le bandeau, les bulles, le message d'accueil
 
 ### Partie 9 — Questions de synthèse
 
-1. **Pourquoi le modèle n'est-il pas dans Git ?** Il pèse environ 2 Go, et Git est fait pour du code et de petits fichiers texte. Le dépôt contient à la place `deploy/modele.env` : nom, version, emplacement S3, empreinte et prompt système.
-2. **À quoi sert l'empreinte SHA-256 ?** Elle prouve que le fichier téléchargé est exactement celui attendu. Si quelqu'un remplaçait le fichier dans S3, l'empreinte serait différente : le script s'arrêterait et l'ancien modèle resterait en service. Mais si cette version est déjà dans Ollama, rien n'est téléchargé, donc rien n'est vérifié.
-3. **Pourquoi une URL d'envoi plutôt que des identifiants AWS ?** Les identifiants donneraient accès à une grande partie du compte et pourraient rester dans le notebook. L'URL permet seulement de déposer un fichier, à un seul emplacement, pendant une heure.
-4. **À quoi sert le versionnage du bucket ?** Il protège contre les erreurs : si un fichier est remplacé ou supprimé au même chemin, S3 garde l'ancienne version et on peut la récupérer.
-5. **Pourquoi le retour à v1 a-t-il été rapide ?** Le modèle était encore dans Ollama : rien à télécharger. Avec 20 versions de 2 Go, il faudrait 40 Go, alors que le disque en fait 30. Il faudrait garder les 2 ou 3 dernières sur l'instance et supprimer les autres, qui restent dans S3.
+1. **Pourquoi le modèle n'est-il pas dans Git ? Qu'est-ce qui y est à la place ?** Il est trop lourd : 2 Go. Il est donc dans S3. Dans Git, il y a seulement `deploy/modele.env`, qui dit quel modèle utiliser et où le trouver.
+2. **À quoi sert l'empreinte SHA-256 ? Et si le fichier est remplacé dans S3 ?** Elle vérifie que c'est le bon fichier. S'il est remplacé, l'empreinte ne correspond plus au téléchargement : le déploiement s'arrête et l'ancien modèle reste en service.
+3. **Pourquoi une URL d'envoi plutôt que des identifiants AWS ?** Les identifiants ouvrent tout mon compte. L'URL permet seulement d'envoyer un fichier, pendant une heure.
+4. **À quoi sert le versionnage du bucket ?** Si j'écrase ou supprime un fichier par erreur, je peux récupérer l'ancien.
+5. **Pourquoi le retour à v1 a-t-il été rapide ? Et avec 20 versions ?** v1 était déjà sur l'instance : rien à télécharger. 20 versions feraient 40 Go, trop pour mon disque de 30 Go. Je garderais les dernières et je supprimerais les autres, qui restent dans S3.
