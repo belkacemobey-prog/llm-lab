@@ -4,6 +4,7 @@
 set -euo pipefail
 
 source "${1:-deploy/modele.env}"              # profil à déployer : deploy/modele.env par défautLLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
+LLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
 DEPOT=$(pwd)                                  # copie du dépôt préparée par le pipeline
 NOM="$MODEL_NOM:$MODEL_VERSION"               # ex. eps-assistant:v1
 FICHIER="$LLM_DIR/.modele-en-cours.gguf"      # sur le disque : /tmp est en mémoire vive sur Amazon Linux 2023
