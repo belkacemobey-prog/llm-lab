@@ -4,14 +4,15 @@
 **Dépôt** : https://github.com/belkacemobey-prog/llm-lab
 
 ---
-
 ## Étape 1 — Repartir de zéro
+
 
 ~ $ aws sts get-caller-identity --query Account --output text
 177330176095
 ~ $ aws cloudformation describe-stacks --stack-name llm-lab --query "Stacks[0].StackStatus" --output text
 aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id llm-lab does not exist
 ~ $ aws ecr describe-repositories --query "repositories[].repositoryName" --output text
+
 ```
 La pile `llm-lab` n'existe plus et il ne reste aucun dépôt d'images.
 
