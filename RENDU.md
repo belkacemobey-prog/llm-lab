@@ -134,3 +134,58 @@ Le commit `2cf76e3` ajoute l'étape « Déployer le modèle ». Le pipeline tél
 <img width="907" height="237" alt="Evaluatioin 3 1" src="https://github.com/user-attachments/assets/8b8230b5-3bdb-4efc-8893-3ff5c6998fbc" />
 
 <img width="1917" height="1077" alt="evaluatioin4" src="https://github.com/user-attachments/assets/6f7c0210-e98f-4397-bee1-2ddb157b5a69" />
+
+
+---
+
+## Évaluation 2 — Une version v2, et le retour arrière
+
+### Partie 6 — Version v2 dans le registre
+
+J'ai choisi la **voie B** : le modèle Colab de l'enseignant, publié sous le nom `mon-assistant`, version `v2`. Le registre contient maintenant les deux versions.
+
+<img width="1191" height="130" alt="Evaluation2-1" src="https://github.com/user-attachments/assets/eb217e9d-9988-48aa-ac07-89c91789d78f" />
+
+### Partie 7 — Déploiement de v2
+
+Le commit `6474531` modifie seulement `deploy/modele.env`. Le pipeline télécharge v2 depuis S3, vérifie son empreinte, puis la met en service.
+
+<img width="1292" height="257" alt="Evaluation2-2 1" src="https://github.com/user-attachments/assets/cc3db540-c15c-4556-a7c0-09bc561b6139" />
+
+<img width="832" height="95" alt="Evaluation2-2 2" src="https://github.com/user-attachments/assets/7d1aad06-94b3-4368-a449-db5a6c4bd85a" />
+
+<img width="1917" height="662" alt="Evaluation2-3" src="https://github.com/user-attachments/assets/cc84e6a2-9eb7-43db-9021-599f8f585ad8" />
+
+### Partie 7 — Retour à v1, puis à v2
+
+J'ai relancé l'exécution du commit `2cf76e3`. Le modèle v1 était déjà dans Ollama : rien n'a été téléchargé. J'ai ensuite relancé l'exécution la plus récente pour revenir à v2.
+
+<img width="640" height="190" alt="Evaluation2-4" src="https://github.com/user-attachments/assets/e0fb8889-f0e0-49b4-8849-c408d25650ed" />
+
+---
+
+## Évaluation 3 — Interface et questions
+
+### Partie 8 — Interface personnalisée
+
+J'ai changé la couleur principale, le bandeau, les bulles, le message d'accueil et le titre de l'onglet. Ma modification personnelle est un pied de page à mon nom.
+
+**Avant :**
+
+<img width="1917" height="911" alt="Evaluation3-1" src="https://github.com/user-attachments/assets/6c593ca1-e4b5-4322-8f56-eac55843a1f3" />
+
+**Test en échec :** le commit `04cec6d` change le titre en « Assistant de Belkacem », mais le test cherchait encore « LLM Lab ». Le déploiement a été bloqué. Le commit `79011eb` met le test à jour et le pipeline repasse au vert.
+
+<img width="1332" height="747" alt="evaluation3-2" src="https://github.com/user-attachments/assets/484145b7-29de-4b7a-99a6-355d34927990" />
+
+**Après :**
+
+<img width="1917" height="1020" alt="Evauluation3-3" src="https://github.com/user-attachments/assets/d5fcca9c-7b09-4b3b-a503-bf0b97186067" />
+
+### Partie 9 — Questions de synthèse
+
+1. **Pourquoi le modèle n'est-il pas dans Git ?** Il pèse environ 2 Go, et Git est fait pour du code et de petits fichiers texte. Le dépôt contient à la place `deploy/modele.env` : nom, version, emplacement S3, empreinte et prompt système.
+2. **À quoi sert l'empreinte SHA-256 ?** Elle prouve que le fichier téléchargé est exactement celui attendu. Si quelqu'un remplaçait le fichier dans S3, l'empreinte serait différente : le script s'arrêterait et l'ancien modèle resterait en service. Mais si cette version est déjà dans Ollama, rien n'est téléchargé, donc rien n'est vérifié.
+3. **Pourquoi une URL d'envoi plutôt que des identifiants AWS ?** Les identifiants donneraient accès à une grande partie du compte et pourraient rester dans le notebook. L'URL permet seulement de déposer un fichier, à un seul emplacement, pendant une heure.
+4. **À quoi sert le versionnage du bucket ?** Il protège contre les erreurs : si un fichier est remplacé ou supprimé au même chemin, S3 garde l'ancienne version et on peut la récupérer.
+5. **Pourquoi le retour à v1 a-t-il été rapide ?** Le modèle était encore dans Ollama : rien à télécharger. Avec 20 versions de 2 Go, il faudrait 40 Go, alors que le disque en fait 30. Il faudrait garder les 2 ou 3 dernières sur l'instance et supprimer les autres, qui restent dans S3.
