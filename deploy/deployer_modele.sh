@@ -27,4 +27,15 @@ else
   fi
 
   echo "== 3/3 Création dans Ollama"
-  (cd "$LLM_DIR" && docker compose cp "$FICHIER" ollama:/tmp/modele.gguf
+  (cd "$LLM_DIR" && docker compose cp "$FICHIER" ollama:/tmp/modele.gguf \
+                 && docker compose cp "$DEPOT/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh \
+                 && docker compose exec -T ollama sh /tmp/creer_modele.sh /tmp/modele.gguf "$NOM")
+  rm -f "$FICHIER"
+fi
+
+echo "== Bascule de l'application sur $NOM"
+case "$SYSTEM_PROMPT" in *'"'*) echo "SYSTEM_PROMPT ne doit pas contenir de guillemet double"; exit 1;; esac
+sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
+sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
+printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" >> "$LLM_DIR/.env"
+echo "Fichier .env mis à jour : l'étape suivante du pipeline redémarre l'application"
