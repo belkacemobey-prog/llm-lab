@@ -129,8 +129,11 @@ Le modèle est rangé dans `eps-assistant/v1/model.gguf`.
 ### Partie 5 — v1 déployée par le pipeline
 
 Le commit `2cf76e3` ajoute l'étape « Déployer le modèle ». Le pipeline télécharge le modèle depuis S3, vérifie son empreinte, le crée dans Ollama, puis contrôle la version et le modèle en service.
+
 <img width="1382" height="335" alt="Evaluation3" src="https://github.com/user-attachments/assets/c4445ea5-fcb6-4b78-810f-f02aee883cc4" />
+
 <img width="907" height="237" alt="Evaluatioin 3 1" src="https://github.com/user-attachments/assets/8b8230b5-3bdb-4efc-8893-3ff5c6998fbc" />
+
 <img width="1917" height="1077" alt="evaluatioin4" src="https://github.com/user-attachments/assets/6f7c0210-e98f-4397-bee1-2ddb157b5a69" />
 
 
