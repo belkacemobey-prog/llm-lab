@@ -3,7 +3,7 @@
 # Lancé par le pipeline (job deploy), depuis la racine du dépôt, sur l'instance.
 set -euo pipefail
 
-source "${1:-deploy/modele.env}"              # profil à déployer : deploy/modele.env par défautLLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
+source "${1:-deploy/modele.env}"              # profil à déployer : deploy/modele.env par défaut
 LLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
 DEPOT=$(pwd)                                  # copie du dépôt préparée par le pipeline
 NOM="$MODEL_NOM:$MODEL_VERSION"               # ex. eps-assistant:v1
@@ -27,15 +27,4 @@ else
   fi
 
   echo "== 3/3 Création dans Ollama"
-  (cd "$LLM_DIR" && docker compose cp "$FICHIER" ollama:/tmp/modele.gguf \
-                 && docker compose cp "$DEPOT/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh \
-                 && docker compose exec -T ollama sh /tmp/creer_modele.sh /tmp/modele.gguf "$NOM")
-  rm -f "$FICHIER"
-fi
-
-echo "== Bascule de l'application sur $NOM"
-case "$SYSTEM_PROMPT" in *'"'*) echo "SYSTEM_PROMPT ne doit pas contenir de guillemet double"; exit 1;; esac
-sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
-sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
-printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" >> "$LLM_DIR/.env"
-echo "Fichier .env mis à jour : l'étape suivante du pipeline redémarre l'application"
+  (cd "$LLM_DIR" && docker compose cp "$FICHIER" ollama:/tmp/modele.gguf
