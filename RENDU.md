@@ -191,3 +191,18 @@ J'ai changé la couleur principale, le bandeau, les bulles, le message d'accueil
 3. **Pourquoi une URL d'envoi plutôt que des identifiants AWS ?** Les identifiants ouvrent tout mon compte. L'URL permet seulement d'envoyer un fichier, pendant une heure.
 4. **À quoi sert le versionnage du bucket ?** Si j'écrase ou supprime un fichier par erreur, je peux récupérer l'ancien.
 5. **Pourquoi le retour à v1 a-t-il été rapide ? Et avec 20 versions ?** v1 était déjà sur l'instance : rien à télécharger. 20 versions feraient 40 Go, trop pour mon disque de 30 Go. Je garderais les dernières et je supprimerais les autres, qui restent dans S3.
+
+
+---
+
+## Bonus A — Basculer en direct entre v1 et v2
+
+La même question, posée aux deux modèles :
+
+<img width="1562" height="222" alt="Bonus1" src="https://github.com/user-attachments/assets/f07f5131-3f5a-4ea6-8824-00a7f99a4b2c" />
+
+<img width="1227" height="232" alt="bOUNS 2" src="https://github.com/user-attachments/assets/f376d8e1-2055-4fa7-89e9-9a2e50da1f5c" />
+
+**Quel modèle était en service après le dernier commit, et pourquoi ?** `mon-assistant:v2`. J'avais basculé sur v1 à la main, mais le pipeline a relu `deploy/modele.env`, qui demande v2.
+
+**Pourquoi préférer la bascule par commit en production ?** Git garde une trace : qui a changé quoi, et quand. Les tests passent avant, et on peut revenir en arrière. La bascule directe ne laisse pas de trace et le prochain commit l'efface.
