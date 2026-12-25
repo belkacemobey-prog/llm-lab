@@ -4,16 +4,17 @@
 **Dépôt** : https://github.com/belkacemobey-prog/llm-lab
 
 ---
+
 ## Étape 1 — Repartir de zéro
 
-
+```
 ~ $ aws sts get-caller-identity --query Account --output text
 177330176095
 ~ $ aws cloudformation describe-stacks --stack-name llm-lab --query "Stacks[0].StackStatus" --output text
 aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id llm-lab does not exist
 ~ $ aws ecr describe-repositories --query "repositories[].repositoryName" --output text
-
 ```
+
 La pile `llm-lab` n'existe plus et il ne reste aucun dépôt d'images.
 
 <img width="1077" height="173" alt="Etape 1" src="https://github.com/user-attachments/assets/11590ddf-58df-41bf-bed8-5d27927465f0" />
@@ -23,6 +24,7 @@ La pile `llm-lab` n'existe plus et il ne reste aucun dépôt d'images.
 ### Sortie de `describe-stacks`
 
 La pile `llm-lab` a été créée avec le fichier `infra/stack.yaml`. Elle fournit l'identifiant de l'instance et l'adresse du service.
+
 <img width="1120" height="183" alt="Etape2 1" src="https://github.com/user-attachments/assets/84f5013d-54b9-4cbd-aa98-1dc998587108" />
 
 ### L'interface répond à une question
@@ -52,7 +54,6 @@ Le premier essai affiche « code d'accès invalide », car le code saisi était 
 
 <img width="1919" height="943" alt="Etape3 1" src="https://github.com/user-attachments/assets/a4e03f01-3112-4b7e-aab2-35443c1197c9" />
 
-
 ---
 
 ## Étape 4 — Lab 6 : le modèle affiné
@@ -60,7 +61,6 @@ Le premier essai affiche « code d'accès invalide », car le code saisi était 
 ### Le modèle en service
 
 <img width="1919" height="945" alt="etape4 1" src="https://github.com/user-attachments/assets/6022df2b-d834-4865-9701-157f7cbd4855" />
-
 
 ### Mesure du gain (5 questions)
 
@@ -70,8 +70,8 @@ Le premier essai affiche « code d'accès invalide », car le code saisi était 
 | `eps-assistant` | 100,0 % | 5/5 | 2,6 tokens/s | 103 s |
 
 Le modèle affiné gagne 59,3 points de rappel, à une vitesse proche. L'échantillon est petit (5 questions) : ce 100 % ne prouve pas que le modèle est toujours juste.
-<img width="1177" height="178" alt="Etap4 2" src="https://github.com/user-attachments/assets/78ba83f4-6833-4b80-943f-b8dc718497fd" />
 
+<img width="1177" height="178" alt="Etap4 2" src="https://github.com/user-attachments/assets/78ba83f4-6833-4b80-943f-b8dc718497fd" />
 
 ---
 
@@ -83,8 +83,8 @@ Le modèle `bge-m3` calcule les embeddings des passages de `app/connaissances.md
 
 <img width="1919" height="942" alt="etape5-1" src="https://github.com/user-attachments/assets/05aafe6a-947f-4647-94a6-4fceba28a830" />
 
-
 ### Les quatre rappels (5 questions)
+
 <img width="1216" height="155" alt="etape5 2" src="https://github.com/user-attachments/assets/a7e60b2e-6953-40a5-b9e6-f8e73cc3ede6" />
 
 <img width="1266" height="77" alt="etape5 2 1" src="https://github.com/user-attachments/assets/0607036f-3d8a-4ca1-9b97-7f8dff5380b1" />
@@ -93,8 +93,8 @@ Le modèle `bge-m3` calcule les embeddings des passages de `app/connaissances.md
 
 Question : « Quand a lieu la session TEF Canada organisée à l'école ? »
 
-- **Avant** :   et  - **Après**
-  
+Réponse avant et après l'ajout du paragraphe « Événements » :
+
 <img width="1919" height="945" alt="etape5 3" src="https://github.com/user-attachments/assets/0f5cd5e7-e25f-45ac-a8dc-689beb51bf8f" />
 
 ### Questions sur le code
@@ -102,7 +102,6 @@ Question : « Quand a lieu la session TEF Canada organisée à l'école ? »
 - **Mesure de proximité** : la similarité cosinus, calculée par le produit scalaire de vecteurs normalisés.
 - **Ajout des passages** : à la fin du message système, par la fonction `consigne`.
 - **Aucun passage au-dessus du seuil** : rien n'est ajouté, et le modèle répond avec ses connaissances générales.
-
 
 ---
 
@@ -120,7 +119,6 @@ Le modèle est rangé dans `eps-assistant/v1/model.gguf`.
 
 <img width="1141" height="80" alt="Evaluation2" src="https://github.com/user-attachments/assets/d69af844-f64b-40af-a22b-e10e80fe9da6" />
 
-
 ### Partie 4 — Questions sur le script
 
 1. **Pourquoi ne rien télécharger si le modèle est déjà dans Ollama ?** Le modèle est déjà sur l'instance, donc reprendre 2 Go serait inutile. Un retour en arrière est ainsi très rapide : il suffit de changer le modèle utilisé.
@@ -136,9 +134,3 @@ Le commit `2cf76e3` ajoute l'étape « Déployer le modèle ». Le pipeline tél
 <img width="907" height="237" alt="Evaluatioin 3 1" src="https://github.com/user-attachments/assets/8b8230b5-3bdb-4efc-8893-3ff5c6998fbc" />
 
 <img width="1917" height="1077" alt="evaluatioin4" src="https://github.com/user-attachments/assets/6f7c0210-e98f-4397-bee1-2ddb157b5a69" />
-
-
-
-
-
-
