@@ -7,11 +7,6 @@
 
 ## Étape 1 — Repartir de zéro
 
-Les anciennes ressources AWS ont été effacées et le dépôt GitHub a été recréé à partir du dépôt du cours.
-
-Sortie des trois commandes de vérification dans CloudShell :
-
-```
 ~ $ aws sts get-caller-identity --query Account --output text
 177330176095
 ~ $ aws cloudformation describe-stacks --stack-name llm-lab --query "Stacks[0].StackStatus" --output text
@@ -106,6 +101,38 @@ Question : « Quand a lieu la session TEF Canada organisée à l'école ? »
 - **Mesure de proximité** : la similarité cosinus, calculée par le produit scalaire de vecteurs normalisés.
 - **Ajout des passages** : à la fin du message système, par la fonction `consigne`.
 - **Aucun passage au-dessus du seuil** : rien n'est ajouté, et le modèle répond avec ses connaissances générales.
+
+
+---
+
+## Évaluation 1 — Registre de modèles et déploiement par le pipeline
+
+### Partie 1 — Versionnage du registre S3
+
+Le registre est le bucket `llm-lab-modeles-177330176095`.
+
+<img width="690" height="126" alt="Evaluation1" src="https://github.com/user-attachments/assets/9b49f246-0810-4d16-b0f7-7abca8aa39c2" />
+
+### Partie 2 — Modèle v1 publié
+
+Le modèle est rangé dans `eps-assistant/v1/model.gguf`.
+
+<img width="1141" height="80" alt="Evaluation2" src="https://github.com/user-attachments/assets/d69af844-f64b-40af-a22b-e10e80fe9da6" />
+
+
+### Partie 4 — Questions sur le script
+
+1. **Pourquoi ne rien télécharger si le modèle est déjà dans Ollama ?** Le modèle est déjà sur l'instance, donc reprendre 2 Go serait inutile. Un retour en arrière est ainsi très rapide : il suffit de changer le modèle utilisé.
+2. **Que se passe-t-il si `MODEL_SHA256` ne correspond pas ?** Le script supprime le fichier et s'arrête en erreur. Le `.env` n'est pas modifié, donc l'ancien modèle reste en service.
+3. **Pourquoi le nom `eps-assistant:v1` ?** Plusieurs versions peuvent coexister. On sait laquelle est en service et on peut revenir à une version précise.
+
+### Partie 5 — v1 déployée par le pipeline
+
+Le commit `2cf76e3` ajoute l'étape « Déployer le modèle ». Le pipeline télécharge le modèle depuis S3, vérifie son empreinte, le crée dans Ollama, puis contrôle la version et le modèle en service.
+<img width="1382" height="335" alt="Evaluation3" src="https://github.com/user-attachments/assets/c4445ea5-fcb6-4b78-810f-f02aee883cc4" />
+<img width="907" height="237" alt="Evaluatioin 3 1" src="https://github.com/user-attachments/assets/8b8230b5-3bdb-4efc-8893-3ff5c6998fbc" />
+<img width="1917" height="1077" alt="evaluatioin4" src="https://github.com/user-attachments/assets/6f7c0210-e98f-4397-bee1-2ddb157b5a69" />
+
 
 
 
