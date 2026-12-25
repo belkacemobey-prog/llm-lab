@@ -26,6 +26,7 @@
   textarea { flex: 1; resize: none; height: 46px; }
   button { font: inherit; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
+  footer { padding: 0 16px 10px; text-align: center; font-size: 12px; opacity: .7; }
 </style>
 </head>
 <body>
@@ -39,6 +40,7 @@
   <textarea id="question" placeholder="Posez une question…" required></textarea>
   <button id="envoyer">Envoyer</button>
 </form>
+<footer>Réalisé par Belkacem OBEY · mon-assistant, Polytechnique Sousse</footer>
 <script>
 const fil = document.getElementById('fil'), form = document.getElementById('saisie');
 const question = document.getElementById('question'), bouton = document.getElementById('envoyer');
